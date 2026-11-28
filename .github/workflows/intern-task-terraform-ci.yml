@@ -13,6 +13,14 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: intern-task-terraform/terraform
+        shell: bash
+    env:
+      AWS_ACCESS_KEY_ID: fake
+      AWS_SECRET_ACCESS_KEY: fake
+      AWS_DEFAULT_REGION: us-east-1
     steps:
       - uses: actions/checkout@v4
 
@@ -22,6 +30,9 @@ jobs:
 
       - name: Format check
         run: terraform fmt -check -recursive
+
+      - name: Init
+        run: terraform init -input=false
 
       - name: Validate
         run: terraform validate
